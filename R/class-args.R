@@ -52,7 +52,10 @@
 #'   evaluated along with the arg.  The function can have no parameters, a
 #'   single parameter for the [scribeArg] object, or accept the [scribeArg]
 #'   object as its first argument, and the [scribeCommandArgs] object as its
-#'   second.  Both objects will be passed by position
+#'   second.  Both objects will be passed by position.  `execute` is run
+#'   during `ca$parse()` after `ca$resolve()` has resolved all arguments;
+#'   calling `ca$resolve()` alone does not run `execute`.  See
+#'   [scribeCommandArgs] for the full order of operations.
 #'
 #' @examples
 #' # new_arg() is recommended over direct use of scribeArg$new()
@@ -69,6 +72,40 @@
 #' # special `...` action which absorbs left-over arguments
 #' new_arg("values", action = "dots", info = "list of values")
 #' new_arg("...", info = "list of values") # defaults when alias is "..."
+#'
+#' # `execute` runs during ca$parse() after ca$resolve()
+#' arg_0 <- new_arg(
+#'   "--ping",
+#'   action = "flag",
+#'   execute = function() message("ping!")
+#' )
+#' arg_1 <- new_arg(
+#'   "--square",
+#'   default = 2L,
+#'   execute = function(self) {
+#'     message("square=", self$get_value()^2L)
+#'   }
+#' )
+#' arg_2 <- new_arg(
+#'   "--summary",
+#'   action = "flag",
+#'   execute = function(self, ca) {
+#'     if (isTRUE(self$get_value())) {
+#'       message("all values: ", paste(names(ca$get_values()), collapse = ", "))
+#'     }
+#'   }
+#' )
+#'
+#' ca <- command_args(c("--ping", "--square", "4", "--summary"))
+#' ca$add_argument(arg_0)
+#' ca$add_argument(arg_1)
+#' ca$add_argument(arg_2)
+#'
+#' # ca$resolve() resolves values without running execute
+#' ca$resolve()
+#'
+#' # ca$parse() runs execute after ca$resolve() and returns parsed values
+#' ca$parse()
 #' @family scribe
 #' @export
 # nolint next: object_name_linter.

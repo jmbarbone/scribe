@@ -8,6 +8,16 @@
 #' new_arg()
 #' new_arg("values", action = "dots")
 #' new_arg(c("-f", "--force"), action = "flag")
+#'
+#' # execute runs during ca$parse() after ca$resolve()
+#' ca <- command_args(c("--greet", "world"))
+#' ca$add_argument(
+#'   new_arg(
+#'     "--greet",
+#'     execute = function(self) message("Hello, ", self$get_value(), "!")
+#'   )
+#' )
+#' ca$parse()
 #' @returns A [scribeArg] object
 #' @family scribe
 #' @export

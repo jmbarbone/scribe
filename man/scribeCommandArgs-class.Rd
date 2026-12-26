@@ -35,9 +35,27 @@ the \code{input} field. By default, this will grab values from
 any extra steps.
 
 Most methods are designed to return \code{.self}, or the \link{scribeCommandArgs}
-class. The exceptions to these are the the \verb{$get_*()} methods, which return
+class. The exceptions to these are the \verb{$get_*()} methods, which return
 their corresponding values, and \verb{$parse()} which returns a named \code{list} of
 the parsed input values.
+
+Calling \verb{$parse()} runs argument resolution and execution in two distinct
+phases:
+
+\preformatted{ca$parse()
+  |-- 1. ca$resolve()
+  |     |-- super args (---help, ---version)
+  |     |-- stop = "hard", then stop = "soft"
+  |     |-- flags and lists, then positional and "..." (dots)
+  |     '-- sets arg$value, arg$resolved = TRUE, ca$values, ca$resolved
+  |-- 2. arg$execute() for each arg (super args, then included/added args)
+  |     '-- 0 params: execute() | 1: execute(arg) | 2+: execute(arg, ca)
+  '-- 3. clean names and return named list of resolved values
+}
+
+Because \code{arg$execute()} runs after \verb{$resolve()} completes, calling
+\verb{$resolve()} alone resolves values without triggering \code{execute}, and every
+\code{execute} function can read any resolved value from \code{ca$get_values()}.
 }
 \section{Fields}{
 
@@ -150,11 +168,13 @@ track parsing progress and is not meant to be accessed directly.}
         called with `---` prefixes)}
     }}
 
-\item{\code{parse()}}{Return a named \code{list} of parsed values of from each \link{scribeArg}
-in \code{args}}
+\item{\code{parse()}}{Call \code{$resolve()}, run each \link{scribeArg}'s \code{execute}
+    function, and return a named \code{list} of parsed values from each
+    \link{scribeArg} in \code{args}}
 
 \item{\code{resolve()}}{Resolve the values of each \link{scribeArg} in \code{args}.  This method
-is called prior to $parse()}
+    is called prior to execution in \code{$parse()} and does not run
+    \code{arg$execute}}
 
 \item{\code{set_description(..., sep = "")}}{Set the value of \code{description}
 
@@ -219,6 +239,24 @@ my_function <- function(fun, size, absolute = FALSE) {
 }
 
 do.call(my_function, args)
+
+# `execute` functions run during $parse() after $resolve() completes,
+# so an earlier argument can inspect values resolved from later arguments
+ca <- command_args(c("--count", "3"))
+ca$add_argument(
+  "--notify",
+  action = "flag",
+  default = TRUE,
+  execute = function(self, ca) {
+    if (isTRUE(self$get_value())) {
+      message("count is ", ca$get_values()[["count"]])
+    }
+  }
+)
+ca$add_argument("--count", default = 1L)
+
+ca$resolve() # resolves values only; does not run execute
+ca$parse()   # runs execute after resolution and returns values
 }
 \seealso{
 Other scribe:
