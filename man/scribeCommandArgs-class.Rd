@@ -210,7 +210,7 @@ is called prior to execution in \code{$parse()} and does not run
 \examples{
 # command_args() is recommended over direct use of scribeCommandArgs$new()
 
-ca <- command_args(c(1, 2, 3, "--verbose"))
+ca <- scribeCommandArgs(c(1, 2, 3, "--verbose"))
 ca$add_argument("--verbose", action = "flag")
 ca$add_argument("...", "values", info = "values to add", default = 0.0)
 args <- ca$parse()
@@ -224,7 +224,7 @@ sum(args$values)
 # $parse() returns a named list, which means scribeCommandArgs can function
 # as a wrapper for calling R functions inside Rscript
 
-ca <- command_args(c("mean", "--size", 20, "--absolute"))
+ca <- scribeCommandArgs(c("mean", "--size", 20, "--absolute"))
 ca$add_argument("fun", action = "list")
 ca$add_argument("--size", default = 5L)
 ca$add_argument("--absolute", action = "flag")
@@ -242,7 +242,7 @@ do.call(my_function, args)
 
 # `execute` functions run during $parse() after $resolve() completes,
 # so an earlier argument can inspect values resolved from later arguments
-ca <- command_args(c("--count", "3"))
+ca <- scribeCommandArgs(c("--count", "3"))
 ca$add_argument(
   "--notify",
   action = "flag",
