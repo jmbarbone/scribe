@@ -72,7 +72,7 @@
 #' @examples
 #' # command_args() is recommended over direct use of scribeCommandArgs$new()
 #'
-#' ca <- command_args(c(1, 2, 3, "--verbose"))
+#' ca <- scribeCommandArgs(c(1, 2, 3, "--verbose"))
 #' ca$add_argument("--verbose", action = "flag")
 #' ca$add_argument("...", "values", info = "values to add", default = 0.0)
 #' args <- ca$parse()
@@ -86,7 +86,7 @@
 #' # $parse() returns a named list, which means scribeCommandArgs can function
 #' # as a wrapper for calling R functions inside Rscript
 #'
-#' ca <- command_args(c("mean", "--size", 20, "--absolute"))
+#' ca <- scribeCommandArgs(c("mean", "--size", 20, "--absolute"))
 #' ca$add_argument("fun", action = "list")
 #' ca$add_argument("--size", default = 5L)
 #' ca$add_argument("--absolute", action = "flag")
@@ -104,7 +104,7 @@
 #'
 #' # `execute` functions run during $parse() after $resolve() completes,
 #' # so an earlier argument can inspect values resolved from later arguments
-#' ca <- command_args(c("--count", "3"))
+#' ca <- scribeCommandArgs(c("--count", "3"))
 #' ca$add_argument(
 #'   "--notify",
 #'   action = "flag",
@@ -120,7 +120,8 @@
 #' ca$resolve() # resolves values only; does not run execute
 #' ca$parse()   # runs execute after resolution and returns values
 #' @family scribe
-#' @export
+#' @export scribeCommandArgs
+#' @exportClass scribeCommandArgs
 # nolint next: object_name_linter.
 scribeCommandArgs <- methods::setRefClass(
   "scribeCommandArgs",

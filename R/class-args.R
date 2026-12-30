@@ -58,35 +58,31 @@
 #'   [scribeCommandArgs] for the full order of operations.
 #'
 #' @examples
-#' # new_arg() is recommended over direct use of scribeArg$new()
-#'
 #' # arguments with `--` indicators
-#' new_arg("--verbose", action = "flag")
-#' new_arg(c("-f", "--force"), action = "flag")
-#' new_arg("--values", action = "list")
+#' scribeArg("--verbose", action = "flag")
+#' scribeArg(c("-f", "--force"), action = "flag")
+#' scribeArg("--values", action = "list")
 #'
 #' # positional
-#' new_arg("verbose", action = "flag")
-#' new_arg("value", action = "list", n = 1)
+#' scribeArg("verbose", action = "flag")
+#' scribeArg("value", action = "list", n = 1)
 #'
 #' # special `...` action which absorbs left-over arguments
-#' new_arg("values", action = "dots", info = "list of values")
-#' new_arg("...", info = "list of values") # defaults when alias is "..."
+#' scribeArg("values", action = "dots", info = "list of values")
+#' scribeArg("...", info = "list of values") # defaults when alias is "..."
 #'
 #' # `execute` runs during ca$parse() after ca$resolve()
-#' arg_0 <- new_arg(
+#' arg_0 <- scribeArg(
 #'   "--ping",
 #'   action = "flag",
-#'   execute = function() message("ping!")
+#'   execute = \() message("ping!")
 #' )
-#' arg_1 <- new_arg(
+#' arg_1 <- scribeArg(
 #'   "--square",
 #'   default = 2L,
-#'   execute = function(self) {
-#'     message("square=", self$get_value()^2L)
-#'   }
+#'   execute = \(self) message("square=", self$get_value()^2L)
 #' )
-#' arg_2 <- new_arg(
+#' arg_2 <- scribeArg(
 #'   "--summary",
 #'   action = "flag",
 #'   execute = function(self, ca) {
@@ -96,7 +92,7 @@
 #'   }
 #' )
 #'
-#' ca <- command_args(c("--ping", "--square", "4", "--summary"))
+#' ca <- scribeCommandArgs(c("--ping", "--square", "4", "--summary"))
 #' ca$add_argument(arg_0)
 #' ca$add_argument(arg_1)
 #' ca$add_argument(arg_2)
@@ -107,7 +103,8 @@
 #' # ca$parse() runs execute after ca$resolve() and returns parsed values
 #' ca$parse()
 #' @family scribe
-#' @export
+#' @export scribeArg
+#' @exportClass scribeArg
 # nolint next: object_name_linter.
 scribeArg <- methods::setRefClass(
   "scribeArg",
