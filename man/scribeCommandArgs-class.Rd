@@ -42,7 +42,7 @@ the parsed input values.
 Calling \verb{$parse()} runs argument resolution and execution in two distinct
 phases:
 
-\preformatted{ca$parse()
+\if{html}{\out{<div class="sourceCode">}}\preformatted{ca$parse()
   |-- 1. ca$resolve()
   |     |-- super args (---help, ---version)
   |     |-- stop = "hard", then stop = "soft"
@@ -51,7 +51,7 @@ phases:
   |-- 2. arg$execute() for each arg (super args, then included/added args)
   |     '-- 0 params: execute() | 1: execute(arg) | 2+: execute(arg, ca)
   '-- 3. clean names and return named list of resolved values
-}
+}\if{html}{\out{</div>}}
 
 Because \code{arg$execute()} runs after \verb{$resolve()} completes, calling
 \verb{$resolve()} alone resolves values without triggering \code{execute}, and every
@@ -169,12 +169,12 @@ track parsing progress and is not meant to be accessed directly.}
     }}
 
 \item{\code{parse()}}{Call \code{$resolve()}, run each \link{scribeArg}'s \code{execute}
-    function, and return a named \code{list} of parsed values from each
-    \link{scribeArg} in \code{args}}
+function, and return a named \code{list} of parsed values from each
+\link{scribeArg} in \code{args}}
 
 \item{\code{resolve()}}{Resolve the values of each \link{scribeArg} in \code{args}.  This method
-    is called prior to execution in \code{$parse()} and does not run
-    \code{arg$execute}}
+is called prior to execution in \code{$parse()} and does not run
+\code{arg$execute}}
 
 \item{\code{set_description(..., sep = "")}}{Set the value of \code{description}
 
