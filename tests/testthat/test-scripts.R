@@ -3,7 +3,7 @@ path <- normalizePath(path)
 Sys.chmod(path)
 
 setup_scripts <- function(frame = parent.frame()) {
-  testthat::skip_if(fuj::is_windows())
+  testthat::skip_if(Sys.info()[["sysname"]] == "Windows")
   testthat::skip_on_cran()
   setup_scribe(frame)
 }

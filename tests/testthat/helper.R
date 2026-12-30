@@ -53,12 +53,9 @@ quick_install <- function(package, lib, quiet = TRUE) {
       withCallingHandlers(
         simpleWarning = function(w) {
           # Windows complains that the package is currently in use...
-          stop(fuj::new_condition(
-            conditionMessage(w),
-            class = "installation_error",
-            type = "error",
-            call = conditionCall(w)
-          ))
+          cnd <- list(message = w$message, call = quote(quick_install()))
+          class(cnd) <- c("scribe::installation_error", "error", "condition")
+          stop(cnd)
         }
       )
   }
