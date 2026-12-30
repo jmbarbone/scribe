@@ -19,6 +19,7 @@ These are not meant to be user accessible.
 - `ca$parse()` correctly deals with new arguments that nave the same _name_ as ones in `included` [#80](https://github.com/jmbarbone/scribe/issues/80)
 - `command_args(string=)` is now deprecated; pass strings in with `I()` instead (e.g., `command_args(I("-a 1 -b 2"))`) [#83](https://github.com/jmbarbone/scribe/issues/83)
 - internal testing fix for `scribe_version()`
+- documentation and examples updated [#77](https://github.com/jmbarbone/scribe/issues/77)
 
 # scribe 0.3.0
 
