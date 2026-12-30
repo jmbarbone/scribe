@@ -9,10 +9,11 @@
 ReferenceClass object for managing arguments
 }
 \details{
-The \link{scribeArg} class sets specifications and controls for how
-command line arguments are to be parsed.  These are meant to be used in
-conjunction with \link{scribeCommandArgs} and specifically with the \link{Rscript}
-utility.  However, a use can define their own \link{scribeArg} separately.
+The \link{scribeArg} class sets specifications and controls for
+how command line arguments are to be parsed.  These are meant to be used in
+conjunction with \link{scribeCommandArgs} and specifically with the
+\link{Rscript} utility.  However, a use can define their own \link{scribeArg}
+separately.
 }
 \section{Fields}{
 
@@ -46,9 +47,10 @@ printed}
 
 \item{\code{execute}}{\verb{[function]}\cr (For advanced use).  A \code{function} to be
 evaluated along with the arg.  The function can have no parameters, a
-single parameter for the \link{scribeArg} object, or accept the \link{scribeArg}
-object as its first argument, and the \link{scribeCommandArgs} object as its
-second.  Both objects will be passed by position}
+single parameter for the \link{scribeArg} object, or accept the
+\link{scribeArg} object as its first argument, and the
+\link{scribeCommandArgs} object as its second.  Both objects will be
+passed by position}
 }}
 
 \section{Methods}{

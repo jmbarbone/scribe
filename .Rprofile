@@ -1,4 +1,3 @@
-
 .InstallScribe <- function() {
   devtools::document()
   pak::pkg_install("local::.", Sys.getenv("R_LIBS_SCRIBE"))

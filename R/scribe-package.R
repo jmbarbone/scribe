@@ -15,7 +15,6 @@
 NULL
 
 # nolint end: line_length_linter.
-# nolint next: object_name_linter.
 op.scribe <- list(
   scribe.flag.no = TRUE,
   scribe.interactive = NULL,
@@ -31,7 +30,7 @@ op.scribe <- list(
         "scribe",
         lib.loc = Sys.getenv("R_LIBS_SCRIBE", NA_character_)
       ),
-      packageNotFoundError = function(.) {
+      packageNotFoundError = function(e) {
         packageStartupMessage(
           "The {scribe} package is not installed in the R_LIBS_SCRIBE path. ",
           "Please install {scribe} to use this package."

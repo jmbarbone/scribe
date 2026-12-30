@@ -43,12 +43,12 @@ test_that("gh example", {
   )
   succeed()
 
-  # USAGE
-  #   main [COMMAND] [ARGS]
-  #   main list [-a,--all] [-l,--long]
-  #   main version [-s,--short]
-  #
-  # COMMANDS
-  #   version Prints out version
-  #   list    Lists components
+  #> USAGE
+  #>   main [COMMAND] [ARGS]
+  #>   main list [-a,--all] [-l,--long]
+  #>   main version [-s,--short]
+  #>
+  #> COMMANDS
+  #>   version Prints out version
+  #>   list    Lists components
 })

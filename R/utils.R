@@ -1,5 +1,7 @@
+# nolint next: object_name_linter.
 `%||%` <- function(x, y) {
   # slightly different here
+  # TODO use %|||% or something else
   if (is_empty(x)) y else x
 }
 
@@ -52,9 +54,7 @@ exit <- function(force = !getOption("scribe.interactive", interactive())) {
   invisible()
 }
 
-# nolint next: object_name_linter.
 wapply <- function(x, FUN, ...) {
-  # nolint next: object_name_linter.
   FUN <- match.fun(FUN)
   fun <- function(x, ...) isTRUE(FUN(x, ...))
   which(do.call(vapply, list(X = x, FUN = fun, FUN.VALUE = NA)))

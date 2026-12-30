@@ -6,8 +6,8 @@
 #'   single (combined) string of arguments.
 #' @param include Special default arguments to included.  See `$initialize()` in
 #'   [scribe::scribeCommandArgs] for more details.
-#' @param super When `TRUE` the [scribe::scribeCommandArgs] object will be initialized
-#'   with standard _super_ arguments (e.g., `---help`, `---version`)
+#' @param super When `TRUE` the [scribe::scribeCommandArgs] object will be
+#'   initialized with standard _super_ arguments (e.g., `---help`, `---version`)
 #' @param string Deprecated.  Use `command_args(I())` to pass a single string of
 #'  arguments.
 #' @examples

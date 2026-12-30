@@ -23,3 +23,8 @@ super arguments to include}
 \description{
 Create a new \link{scribeCommand} object
 }
+\examples{
+com <- command()
+com$add_argument(new_arg("--verbose", action = "flag"))
+try(com$resolve()) # something still needs to be modified here
+}

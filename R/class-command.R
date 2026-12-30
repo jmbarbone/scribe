@@ -5,9 +5,30 @@
 #  - generate examples
 #  -
 
-#' @family scribe
-#' @export
-# nolint next: object_name_linter.
+#' {scribe} Command
+#'
+#'  ReferenceClass object for commands
+#'
+#' @field name name
+#' @field description description
+#' @field args args
+#' @field commands commands
+#' @field examples examples
+#' @field comments comments
+#' @field resolved resolved
+#' @field supers supers
+#' @field input input
+#' @field working working
+#' @field included included
+#' @field stop stop
+#'
+#' @examples
+#' com <- scribeCommand$new()
+#' com$add_argument(scribeArg$new("--verbose", action = "flag"))
+#' try(com$resolve()) # fix something
+#'
+#' @export scribeCommand
+#' @exportClass scribeCommand
 scribeCommand <- methods::setRefClass(
   "scribeCommand",
   fields = list(

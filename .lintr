@@ -1,5 +1,12 @@
 linters: linters_with_defaults(
-  indentation_linter = NULL
+  indentation_linter = NULL,
+  object_name_linter(
+    regexes = c(
+      snake_case = "^[a-z]$|^\\.?[a-z][_a-z0-9]?[a-z0-9]+",
+      className = "^[a-z][a-z0-9]+([A-Z][a-z0-9]+)?$",
+      exceptions = "^op\\.scribe$|^FUN$"
+      )
+    )
   )
 encoding: "UTF-8"
 exclusions: list("tests/spelling.R")

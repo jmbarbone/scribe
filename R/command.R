@@ -8,6 +8,11 @@
 #'   arguments to include
 #' @param supers `[character]`\cr A character vector denoting which default
 #'   super arguments to include
+#' @examples
+#' com <- command()
+#' com$add_argument(new_arg("--verbose", action = "flag"))
+#' try(com$resolve()) # something still needs to be modified here
+#' @export
 command <- function(
   input = "",
   include = c("help", "version", NA_character_),
@@ -373,14 +378,14 @@ if (FALSE) {
       list = cmd_list
     )
 
-    # USAGE
-    #   main [COMMAND] [ARGS]
-    #   main list [-a,--all] [-l,--long]
-    #   main version [-s,--short]
-    #
-    # COMMANDS
-    #   version Prints out version
-    #   list    Lists components
+    #> USAGE
+    #>   main [COMMAND] [ARGS]
+    #>   main list [-a,--all] [-l,--long]
+    #>   main version [-s,--short]
+    #>
+    #> COMMANDS
+    #>   version Prints out version
+    #>   list    Lists components
   })
 }
 

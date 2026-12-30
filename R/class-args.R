@@ -2,10 +2,11 @@
 #'
 #' ReferenceClass object for managing arguments
 #'
-#' @details The [scribe::scribeArg] class sets specifications and controls for how
-#'   command line arguments are to be parsed.  These are meant to be used in
-#'   conjunction with [scribe::scribeCommandArgs] and specifically with the [Rscript]
-#'   utility.  However, a use can define their own [scribe::scribeArg] separately.
+#' @details The [scribe::scribeArg] class sets specifications and controls for
+#'   how command line arguments are to be parsed.  These are meant to be used in
+#'   conjunction with [scribe::scribeCommandArgs] and specifically with the
+#'   [Rscript] utility.  However, a use can define their own [scribe::scribeArg]
+#'   separately.
 #'
 #' @section Options:
 #'
@@ -50,9 +51,10 @@
 #' @field stop `[character]`\cr `"none"`, `"hard"`, or `"soft"`
 #' @field execute `[function]`\cr (For advanced use).  A `function` to be
 #'   evaluated along with the arg.  The function can have no parameters, a
-#'   single parameter for the [scribe::scribeArg] object, or accept the [scribe::scribeArg]
-#'   object as its first argument, and the [scribe::scribeCommandArgs] object as its
-#'   second.  Both objects will be passed by position
+#'   single parameter for the [scribe::scribeArg] object, or accept the
+#'   [scribe::scribeArg] object as its first argument, and the
+#'   [scribe::scribeCommandArgs] object as its second.  Both objects will be
+#'   passed by position
 #'
 #' @examples
 #' # new_arg() is recommended over direct use of scribeArg$new()
@@ -70,8 +72,8 @@
 #' new_arg("values", action = "dots", info = "list of values")
 #' new_arg("...", info = "list of values") # defaults when alias is "..."
 #' @family scribe
-#' @export
-# nolint next: object_name_linter.
+#' @export scribeArg
+#' @exportClass scribeArg
 scribeArg <- methods::setRefClass(
   "scribeArg",
   fields = list(
@@ -172,7 +174,6 @@ scribeArg$methods(
   }
 )
 
-# nolint next: object_name_linter.
 scribeSuperArg <- methods::setRefClass("scribeSuperArg", contains = "scribeArg")
 
 scribeSuperArg$methods(

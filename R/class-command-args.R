@@ -31,10 +31,10 @@
 #'   [base::commandArgs()], so use with the [Rscript] utility doesn't require
 #'   any extra steps.
 #'
-#'   Most methods are designed to return `.self`, or the [scribe::scribeCommandArgs]
-#'   class. The exceptions to these are the the `$get_*()` methods, which return
-#'   their corresponding values, and `$parse()` which returns a named `list` of
-#'   the parsed input values.
+#'   Most methods are designed to return `.self`, or the
+#'   [scribe::scribeCommandArgs] class. The exceptions to these are the the
+#'   `$get_*()` methods, which return their corresponding values, and `$parse()`
+#'   which returns a named `list` of the parsed input values.
 #'
 #' @field input `[character]`\cr A character vector of command line arguments.
 #'   See also [command_args()]
@@ -85,8 +85,8 @@
 #'
 #' do.call(my_function, args)
 #' @family scribe
-#' @export
-# nolint next: object_name_linter.
+#' @export scribeCommandArgs
+#' @exportClass scribeCommandArgs
 scribeCommandArgs <- methods::setRefClass(
   "scribeCommandArgs",
   contains = "scribeCommand",

@@ -34,10 +34,10 @@ the \code{input} field. By default, this will grab values from
 \code{\link[base:commandArgs]{base::commandArgs()}}, so use with the \link{Rscript} utility doesn't require
 any extra steps.
 
-Most methods are designed to return \code{.self}, or the \link{scribeCommandArgs}
-class. The exceptions to these are the the \verb{$get_*()} methods, which return
-their corresponding values, and \verb{$parse()} which returns a named \code{list} of
-the parsed input values.
+Most methods are designed to return \code{.self}, or the
+\link{scribeCommandArgs} class. The exceptions to these are the the
+\verb{$get_*()} methods, which return their corresponding values, and \verb{$parse()}
+which returns a named \code{list} of the parsed input values.
 }
 \section{Fields}{
 

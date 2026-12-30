@@ -18,8 +18,8 @@ single (combined) string of arguments.}
 \item{include}{Special default arguments to included.  See \verb{$initialize()} in
 \link{scribeCommandArgs} for more details.}
 
-\item{super}{When \code{TRUE} the \link{scribeCommandArgs} object will be initialized
-with standard \emph{super} arguments (e.g., \code{---help}, \code{---version})}
+\item{super}{When \code{TRUE} the \link{scribeCommandArgs} object will be
+initialized with standard \emph{super} arguments (e.g., \code{---help}, \code{---version})}
 
 \item{string}{Deprecated.  Use \code{command_args(I())} to pass a single string of
 arguments.}
