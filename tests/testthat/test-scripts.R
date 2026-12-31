@@ -2,12 +2,6 @@ path <- test_path("scripts/help.R")
 path <- normalizePath(path)
 Sys.chmod(path)
 
-setup_scripts <- function(frame = parent.frame()) {
-  testthat::skip_if(Sys.info()[["sysname"]] == "Windows")
-  testthat::skip_on_cran()
-  setup_scribe(frame)
-}
-
 test_that("scribe --help works", {
   setup_scripts()
   obj <- rscript(path, "--help", .env = r_libs_scribe_test())[-3L]

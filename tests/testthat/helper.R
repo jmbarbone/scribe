@@ -13,6 +13,13 @@ setup_scribe <- function(frame = parent.frame()) {
   quick_install(scribe_path(), r_libs_scribe)
 }
 
+setup_scripts <- function(frame = parent.frame()) {
+  testthat::skip_if(Sys.info()[["sysname"]] == "Windows")
+  testthat::skip_on_cran()
+  setup_scribe(frame)
+}
+
+
 r_libs_scribe_test <- function() {
   path <- Sys.getenv(
     "R_LIBS_SCRIBE_TEST",
