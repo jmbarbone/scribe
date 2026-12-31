@@ -52,25 +52,59 @@
 #'   evaluated along with the arg.  The function can have no parameters, a
 #'   single parameter for the [scribeArg] object, or accept the [scribeArg]
 #'   object as its first argument, and the [scribeCommandArgs] object as its
-#'   second.  Both objects will be passed by position
+#'   second.  Both objects will be passed by position.  `execute` is run
+#'   during `ca$parse()` after `ca$resolve()` has resolved all arguments;
+#'   calling `ca$resolve()` alone does not run `execute`.  See
+#'   [scribeCommandArgs] for the full order of operations.
 #'
 #' @examples
-#' # new_arg() is recommended over direct use of scribeArg$new()
-#'
 #' # arguments with `--` indicators
-#' new_arg("--verbose", action = "flag")
-#' new_arg(c("-f", "--force"), action = "flag")
-#' new_arg("--values", action = "list")
+#' scribeArg("--verbose", action = "flag")
+#' scribeArg(c("-f", "--force"), action = "flag")
+#' scribeArg("--values", action = "list")
 #'
 #' # positional
-#' new_arg("verbose", action = "flag")
-#' new_arg("value", action = "list", n = 1)
+#' scribeArg("verbose", action = "flag")
+#' scribeArg("value", action = "list", n = 1)
 #'
 #' # special `...` action which absorbs left-over arguments
-#' new_arg("values", action = "dots", info = "list of values")
-#' new_arg("...", info = "list of values") # defaults when alias is "..."
+#' scribeArg("values", action = "dots", info = "list of values")
+#' scribeArg("...", info = "list of values") # defaults when alias is "..."
+#'
+#' # `execute` runs during ca$parse() after ca$resolve()
+#' arg_0 <- scribeArg(
+#'   "--ping",
+#'   action = "flag",
+#'   execute = \() message("ping!")
+#' )
+#' arg_1 <- scribeArg(
+#'   "--square",
+#'   default = 2L,
+#'   execute = \(self) message("square=", self$get_value()^2L)
+#' )
+#' arg_2 <- scribeArg(
+#'   "--summary",
+#'   action = "flag",
+#'   execute = function(self, ca) {
+#'     if (isTRUE(self$get_value())) {
+#'       message("all values: ", paste(names(ca$get_values()), collapse = ", "))
+#'     }
+#'   }
+#' )
+#'
+#' ca <- scribeCommandArgs(c("--ping", "--square", "4", "--summary"))
+#' ca$add_argument(arg_0)
+#' ca$add_argument(arg_1)
+#' ca$add_argument(arg_2)
+#'
+#' # ca$resolve() resolves values without running execute
+#' ca$resolve()
+#'
+#' # ca$parse() runs execute after ca$resolve() and returns parsed values
+#' ca$parse()
 #' @family scribe
-#' @export
+#' @export scribeArg
+#' @exportClass scribeArg
 # nolint next: object_name_linter.
 scribeArg <- methods::setRefClass(
   "scribeArg",

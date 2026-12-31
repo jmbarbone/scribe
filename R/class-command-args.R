@@ -30,9 +30,28 @@
 #'   any extra steps.
 #'
 #'   Most methods are designed to return `.self`, or the [scribeCommandArgs]
-#'   class. The exceptions to these are the the `$get_*()` methods, which return
+#'   class. The exceptions to these are the `$get_*()` methods, which return
 #'   their corresponding values, and `$parse()` which returns a named `list` of
 #'   the parsed input values.
+#'
+#'   Calling `$parse()` runs argument resolution and execution in two distinct
+#'   phases:
+#'
+#'   ```
+#'   ca$parse()
+#'     |-- 1. ca$resolve()
+#'     |     |-- super args (---help, ---version)
+#'     |     |-- stop = "hard", then stop = "soft"
+#'     |     |-- flags and lists, then positional and "..." (dots)
+#'     |     '-- sets arg$value, arg$resolved = TRUE, ca$values, ca$resolved
+#'     |-- 2. arg$execute() for each arg (super args, then included/added args)
+#'     |     '-- 0 params: execute() | 1: execute(arg) | 2+: execute(arg, ca)
+#'     '-- 3. clean names and return named list of resolved values
+#'   ```
+#'
+#'   Because `arg$execute()` runs after `$resolve()` completes, calling
+#'   `$resolve()` alone resolves values without triggering `execute`, and every
+#'   `execute` function can read any resolved value from `ca$get_values()`.
 #'
 #' @field input `[character]`\cr A character vector of command line arguments.
 #'   See also [command_args()]
@@ -53,7 +72,7 @@
 #' @examples
 #' # command_args() is recommended over direct use of scribeCommandArgs$new()
 #'
-#' ca <- command_args(c(1, 2, 3, "--verbose"))
+#' ca <- scribeCommandArgs(c(1, 2, 3, "--verbose"))
 #' ca$add_argument("--verbose", action = "flag")
 #' ca$add_argument("...", "values", info = "values to add", default = 0.0)
 #' args <- ca$parse()
@@ -67,7 +86,7 @@
 #' # $parse() returns a named list, which means scribeCommandArgs can function
 #' # as a wrapper for calling R functions inside Rscript
 #'
-#' ca <- command_args(c("mean", "--size", 20, "--absolute"))
+#' ca <- scribeCommandArgs(c("mean", "--size", 20, "--absolute"))
 #' ca$add_argument("fun", action = "list")
 #' ca$add_argument("--size", default = 5L)
 #' ca$add_argument("--absolute", action = "flag")
@@ -82,8 +101,27 @@
 #' }
 #'
 #' do.call(my_function, args)
+#'
+#' # `execute` functions run during $parse() after $resolve() completes,
+#' # so an earlier argument can inspect values resolved from later arguments
+#' ca <- scribeCommandArgs(c("--count", "3"))
+#' ca$add_argument(
+#'   "--notify",
+#'   action = "flag",
+#'   default = TRUE,
+#'   execute = function(self, ca) {
+#'     if (isTRUE(self$get_value())) {
+#'       message("count is ", ca$get_values()[["count"]])
+#'     }
+#'   }
+#' )
+#' ca$add_argument("--count", default = 1L)
+#'
+#' ca$resolve() # resolves values only; does not run execute
+#' ca$parse()   # runs execute after resolution and returns values
 #' @family scribe
-#' @export
+#' @export scribeCommandArgs
+#' @exportClass scribeCommandArgs
 # nolint next: object_name_linter.
 scribeCommandArgs <- methods::setRefClass(
   "scribeCommandArgs",
@@ -142,13 +180,15 @@ scribeCommandArgs$methods(
 
   resolve = function() {
     "Resolve the values of each \\link{scribeArg} in \\code{args}.  This method
-    is called prior to $parse()"
+    is called prior to execution in \\code{$parse()} and does not run
+    \\code{arg$execute}"
     ca_resolve(.self)
   },
 
   parse = function() {
-    "Return a named \\code{list} of parsed values of from each \\link{scribeArg}
-    in \\code{args}"
+    "Call \\code{$resolve()}, run each \\link{scribeArg}'s \\code{execute}
+    function, and return a named \\code{list} of parsed values from each
+    \\link{scribeArg} in \\code{args}"
     ca_parse(.self)
   },
 

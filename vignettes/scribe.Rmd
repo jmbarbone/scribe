@@ -141,3 +141,66 @@ ca$add_argument(
 args <- ca$parse()
 do.call(my_model, args)
 ```
+
+## Order of operations and `execute`
+
+Each `scribeArg` carries an `execute` function field (defaulting to `invisible`) for running side effects or validation alongside an argument.
+When `ca$parse()` is called, resolution and execution happen in two distinct phases:
+
+```text
+ca$parse()
+  |-- 1. ca$resolve()
+  |     |-- super args (---help, ---version)
+  |     |-- stop = "hard", then stop = "soft"
+  |     |-- flags and lists, then positional and "..." (dots)
+  |     '-- sets arg$value, arg$resolved = TRUE, ca$values, ca$resolved = TRUE
+  |-- 2. arg$execute() for each arg (super args, then included/added args)
+  |     '-- 0 params: execute() | 1 param: execute(arg) | 2+ params: execute(arg, ca)
+  '-- 3. clean names and return named list of resolved values
+```
+
+Because `arg$execute` runs **after** `ca$resolve()` finishes:
+
+- Calling `ca$resolve()` directly resolves every argument without running any `execute` functions.
+- When `ca$parse()` runs `execute`, all arguments have already been resolved, so an earlier argument's `execute` function can read values resolved from later arguments via `ca$get_values()`.
+
+`execute` accepts zero, one (`scribeArg`), or two (`scribeArg`, `scribeCommandArgs`) positional parameters:
+
+```{r}
+arg_ping <- new_arg(
+  "--ping",
+  action = "flag",
+  execute = function() message("ping!")
+)
+
+arg_square <- new_arg(
+  "--square",
+  default = 2L,
+  execute = function(self) {
+    message("square = ", self$get_value()^2L)
+  }
+)
+
+arg_summary <- new_arg(
+  "--summary",
+  action = "flag",
+  execute = function(self, ca) {
+    if (isTRUE(self$get_value())) {
+      vals <- ca$get_values()
+      message("resolved square = ", vals$square)
+    }
+  }
+)
+
+ca <- command_args(c("--ping", "--square", "4", "--summary"))
+ca$add_argument(arg_summary)
+ca$add_argument(arg_ping)
+ca$add_argument(arg_square)
+
+# Step 1 only: resolves values without triggering execute
+ca$resolve()
+ca$resolved
+
+# Step 2 + 3: runs execute (using already-resolved values) and returns list
+ca$parse()
+```

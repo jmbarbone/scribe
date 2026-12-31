@@ -1,6 +1,6 @@
 Package: scribe
 Title: Command Argument Parsing
-Version: 0.3.0.9005
+Version: 0.3.0.9006
 Authors@R: 
     person(
       given   = "Jordan Mark",
@@ -23,7 +23,6 @@ Imports:
     utils
 Suggests: 
     covr,
-    fuj,
     knitr,
     rmarkdown,
     spelling,
@@ -35,4 +34,4 @@ URL: https://jmbarbone.github.io/scribe/, https://github.com/jmbarbone/scribe
 BugReports: https://github.com/jmbarbone/scribe/issues
 Config/testthat/parallel: true
 Config/testthat/start-first: scripts, class-command-args
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.0

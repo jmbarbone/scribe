@@ -54,3 +54,36 @@ test_that("execute formals work", {
   ca$add_argument(arg3)
   expect_error(ca$parse(), NA)
 })
+
+test_that("execute runs after ca$resolve() [#77]", {
+  log <- character()
+
+  arg_first <- new_arg(
+    "--first",
+    action = "flag",
+    default = TRUE,
+    execute = function(self, ca) {
+      log <<- c(log, paste0("first:", ca$get_values()[["second"]]))
+    }
+  )
+
+  arg_second <- new_arg(
+    "--second",
+    default = 10L,
+    execute = function(self) {
+      log <<- c(log, paste0("second:", self$get_value()))
+    }
+  )
+
+  ca <- command_args(c("--second", "42"))
+  ca$add_argument(arg_first)
+  ca$add_argument(arg_second)
+
+  ca$resolve()
+  expect_true(ca$resolved)
+  expect_identical(log, character())
+
+  res <- ca$parse()
+  expect_identical(log, c("first:42", "second:42"))
+  expect_identical(res, list(first = TRUE, second = 42L))
+})

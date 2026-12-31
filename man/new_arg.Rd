@@ -28,8 +28,51 @@ Make a new \link{scribeArg} object
 }
 \examples{
 new_arg()
-new_arg("values", action = "dots")
+new_arg("--verbose", action = "flag")
 new_arg(c("-f", "--force"), action = "flag")
+new_arg("--values", action = "list")
+
+# positional
+new_arg("verbose", action = "flag")
+new_arg("value", action = "list", n = 1)
+
+# special `...` action which absorbs left-over arguments
+new_arg("values", action = "dots", info = "list of values")
+new_arg("...", info = "list of values") # defaults when alias is "..."
+
+# `execute` runs during ca$parse() after ca$resolve()
+arg_0 <- new_arg(
+  "--ping",
+  action = "flag",
+  execute = function() message("ping!")
+)
+arg_1 <- new_arg(
+  "--square",
+  default = 2L,
+  execute = function(self) {
+    message("square=", self$get_value()^2L)
+  }
+)
+arg_2 <- new_arg(
+  "--summary",
+  action = "flag",
+  execute = function(self, ca) {
+    if (isTRUE(self$get_value())) {
+      message("all values: ", paste(names(ca$get_values()), collapse = ", "))
+    }
+  }
+)
+
+ca <- command_args(c("--ping", "--square", "4", "--summary"))
+ca$add_argument(arg_0)
+ca$add_argument(arg_1)
+ca$add_argument(arg_2)
+
+# ca$resolve() resolves values without running execute
+ca$resolve()
+
+# ca$parse() runs execute after ca$resolve() and returns parsed values
+ca$parse()
 }
 \seealso{
 Other scribe:
